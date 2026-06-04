@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Resultado</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a, #111827);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: white;
+    }
+
+.card {
+    background: #1f2937;
+    width: 100%;
+    max-width: 700px;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+    h1 {
+        color: #ef4444;
+        margin-bottom: 25px;
+        font-size: 36px;
+    }
+
+#imagem {
+    display: block;
+    width: 250px;
+    margin: 20px auto;
+    border-radius: 20px;
+}
+
+#descricao {
+    margin: 20px 0;
+    font-size: 18px;
+    color: #d1d5db;
+}
+
+button {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+}
+
+    button:hover {
+        transform: scale(1.05);
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 id="titulo"></h1>
+
+<img id="imagem">
+
+<p id="descricao"></p>
+
+<button onclick="voltarInicio()">
+    Refazer Teste
+</button>
+
+</div>
+
+<script>
+
+let capitao = Number(localStorage.getItem("capitao"));
+let homemferro = Number(localStorage.getItem("homemferro"));
+let hulk = Number(localStorage.getItem("hulk"));
+let gaviao = Number(localStorage.getItem("gaviao"));
+let viuva = Number(localStorage.getItem("viuva"));
+let thor = Number(localStorage.getItem("thor"));
+
+let maior = Math.max(
+    capitao,
+    homemferro,
+    hulk,
+    gaviao,
+    viuva,
+    thor
+);
+
+let titulo = document.getElementById("titulo");
+let imagem = document.getElementById("imagem");
+let descricao = document.getElementById("descricao");
+
+if(maior == homemferro){
+
+titulo.innerHTML = "Você seria o Homem de Ferro!";
+imagem.src = "homemferro.jpg";
+descricao.innerHTML = "Você é inteligente, criativo e gosta de resolver problemas.";
+
+}
+
+else if(maior == capitao){
+
+titulo.innerHTML = "Você seria o Capitão América!";
+imagem.src = "capitao.jpg";
+descricao.innerHTML = "Você é um líder nato e sempre protege seus amigos.";
+
+}
+
+else if(maior == hulk){
+
+titulo.innerHTML = "Você seria o Hulk!";
+imagem.src = "hulk.jpg";
+descricao.innerHTML = "Você é forte e determinado.";
+
+}
+
+else if(maior == gaviao){
+
+titulo.innerHTML = "Você seria o Gavião Arqueiro!";
+imagem.src = "gaviao.jpg";
+descricao.innerHTML = "Você é focado e preciso.";
+
+}
+
+else if(maior == viuva){
+
+titulo.innerHTML = "Você seria a Viúva Negra!";
+imagem.src = "viuva.jpg";
+descricao.innerHTML = "Você é estratégica e inteligente.";
+
+}
+
+else {
+
+titulo.innerHTML = "Você seria o Thor!";
+imagem.src = "thor.jpg";
+descricao.innerHTML = "Você é corajoso e poderoso.";
+
+}
+
+function voltarInicio() {
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

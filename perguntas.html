@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Perguntas</title>
+    
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f172a, #111827);
+        font-family: Arial, sans-serif;
+        color: white;
+        padding: 20px;
+    }
+
+    .card {
+        max-width: 900px;
+        margin: auto;
+        background: #1f2937;
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+        text-align: center;
+        color: #ef4444;
+        margin-bottom: 10px;
+        font-size: 36px;
+    }
+
+    .linha {
+        width: 120px;
+        height: 4px;
+        background: #fbbf24;
+        margin: 20px auto 40px auto;
+        border-radius: 20px;
+    }
+
+    h2 {
+        color: #ef4444;
+        margin-top: 35px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        margin: 12px 0;
+        color: #e5e7eb;
+    }
+
+    input[type="radio"] {
+        margin-right: 10px;
+        transform: scale(1.2);
+    }
+
+    .botao {
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    button {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        font-size: 18px;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+    <h1>Quiz dos Vingadores</h1>
+
+<div class="linha"></div>
+
+<h2>1. Qual é sua maior qualidade?</h2>
+
+<p><input type="radio" name="q1" value="capitao"> Coragem</p>
+<p><input type="radio" name="q1" value="homemferro"> Inteligência</p>
+<p><input type="radio" name="q1" value="hulk"> Força</p>
+<p><input type="radio" name="q1" value="gaviao"> Precisão</p>
+<p><input type="radio" name="q1" value="viuva"> Estratégia</p>
+<p><input type="radio" name="q1" value="thor"> Determinação</p>
+
+<h2>2. O que você faria numa batalha?</h2>
+
+<p><input type="radio" name="q2" value="capitao"> Lideraria o time</p>
+<p><input type="radio" name="q2" value="homemferro"> Criaria um plano</p>
+<p><input type="radio" name="q2" value="hulk"> Iria para cima dos inimigos</p>
+<p><input type="radio" name="q2" value="gaviao"> Atacaria de longe</p>
+<p><input type="radio" name="q2" value="viuva"> Agiria em segredo</p>
+<p><input type="radio" name="q2" value="thor"> Enfrentaria o inimigo mais forte</p>
+
+<h2>3. Qual é o seu maior defeito?</h2>
+
+<p><input type="radio" name="q3" value="hulk"> Impulsivo</p>
+<p><input type="radio" name="q3" value="thor"> Teimoso</p>
+<p><input type="radio" name="q3" value="homemferro"> Orgulhoso</p>
+<p><input type="radio" name="q3" value="viuva"> Confio pouco nas pessoas</p>
+<p><input type="radio" name="q3" value="capitao"> Me preocupo demais com os outros</p>
+<p><input type="radio" name="q3" value="gaviao"> Fico muito sozinho</p>
+
+<h2>4. Qual arma você escolheria?</h2>
+
+<p><input type="radio" name="q4" value="capitao"> Escudo</p>
+<p><input type="radio" name="q4" value="thor"> Martelo</p>
+<p><input type="radio" name="q4" value="gaviao"> Arco e flecha</p>
+<p><input type="radio" name="q4" value="homemferro"> Armadura tecnológica</p>
+<p><input type="radio" name="q4" value="viuva"> Pistolas e gadgets</p>
+<p><input type="radio" name="q4" value="hulk"> Minhas próprias mãos</p>
+
+<div class="botao">
+    <button onclick="verResultado()">
+        Ver Resultado
+    </button>
+</div>
+
+<script>
+
+function verResultado() {
+
+let capitao = 0;
+let homemferro = 0;
+let hulk = 0;
+let gaviao = 0;
+let viuva = 0;
+let thor = 0;
+
+let respostas = document.querySelectorAll("input[type='radio']:checked");
+
+if (respostas.length < 4) {
+    alert("Responda todas as perguntas!");
+    return;
+}
+
+respostas.forEach(function(resposta){
+
+if(resposta.value == "capitao"){
+capitao++;
+}
+
+if(resposta.value == "homemferro"){
+homemferro++;
+}
+
+if(resposta.value == "hulk"){
+hulk++;
+}
+
+if(resposta.value == "gaviao"){
+gaviao++;
+}
+
+if(resposta.value == "viuva"){
+viuva++;
+}
+
+if(resposta.value == "thor"){
+thor++;
+}
+
+});
+
+localStorage.setItem("capitao", capitao);
+localStorage.setItem("homemferro", homemferro);
+localStorage.setItem("hulk", hulk);
+localStorage.setItem("gaviao", gaviao);
+localStorage.setItem("viuva", viuva);
+localStorage.setItem("thor", thor);
+
+window.location.href = "resultado.html";
+
+}
+
+</script>
+
+</body>
+</html>
